@@ -507,19 +507,20 @@
       ctx.strokeStyle = border;
       ctx.lineWidth = 8;
       ctx.strokeRect(6, 6, w - 12, h - 12);
+      const maxTextW = w - 34;
       ctx.fillStyle = fg;
       ctx.font = 'bold 42px Impact, Arial Black, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(line1, w * 0.5, sub ? 44 : 50);
+      ctx.fillText(line1, w * 0.5, sub ? 44 : 50, maxTextW);
       if (line2) {
-        ctx.font = 'bold 24px Arial, sans-serif';
-        ctx.fillText(line2, w * 0.5, sub ? 82 : 92);
+        ctx.font = 'bold 22px Arial, sans-serif';
+        ctx.fillText(line2, w * 0.5, sub ? 82 : 92, maxTextW);
       }
       if (sub) {
         ctx.fillStyle = '#f2c144';
         ctx.font = 'bold 18px Arial, sans-serif';
-        ctx.fillText(sub, w * 0.5, 108);
+        ctx.fillText(sub, w * 0.5, 108, maxTextW);
       }
       addGrimeStreaks(ctx, w, h, 20, 'rgba(0,0,0,0.22)', 850);
       addNoise(ctx, w, h, 16, 860);

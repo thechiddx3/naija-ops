@@ -218,23 +218,25 @@
         return;
       }
 
-      const manifest = [
-        ['defaultShooter', 'assets/decoded/default_shooter.glb'],
+      const phase1 = [
         ['smgShooter', 'assets/decoded/smg_shooter.glb'],
+        ['defaultShooter', 'assets/decoded/default_shooter.glb'],
+        ['soldier', 'assets/decoded/soldier.glb'],
         ['rifle', 'assets/Assault Rifle by Quaternius - Bgvuu4CUMV.glb'],
-        ['container', 'assets/decoded/container.glb'],
+        ['danfo', 'assets/decoded/danfo-bus.glb'],
+        ['kiosk', 'assets/decoded/kiosk_wooden.glb'],
+        ['barrel', 'assets/decoded/red_drum_barrel.glb'],
+        ['hilux', 'assets/decoded/toyota_hilux_1983.glb'],
+        ['armored', 'assets/decoded/armored-car.glb'],
         ['corolla', 'assets/toyota_corola.glb'],
         ['ae86', 'assets/toyota_corolla_ae86_trueno.glb'],
-        ['danfo', 'assets/decoded/danfo-bus.glb'],
-        ['hilux', 'assets/decoded/toyota_hilux_1983.glb'],
         ['police', 'assets/decoded/police_car.glb'],
-        ['heli', 'assets/bell_huey_helicopter.glb'],
+        ['container', 'assets/decoded/container.glb'],
         ['grenade', 'assets/decoded/grenade.glb'],
-        ['soldier', 'assets/decoded/soldier.glb'],
-        ['armored', 'assets/decoded/armored-car.glb'],
-        ['barrel', 'assets/decoded/red_drum_barrel.glb'],
-        ['kiosk', 'assets/decoded/kiosk_wooden.glb'],
-        ['civilian', 'assets/decoded/young_black_man_character.glb'],
+        ['heli', 'assets/bell_huey_helicopter.glb'],
+        ['civilian', 'assets/decoded/young_black_man_character.glb']
+      ];
+      const phase2 = [
         ['fighterJet', 'assets/decoded/figher_jet.glb'],
         ['flightSkybox', 'assets/skybox_skydays_3.glb'],
         ['oldHut', 'assets/decoded/old_hut.glb'],
@@ -244,16 +246,43 @@
         ['watchTower', 'assets/decoded/tower.glb']
       ];
 
-      await Promise.all(manifest.map(async ([key, url]) => {
+      const loaderEl = document.getElementById('assetLoader');
+      const loaderTxt = document.getElementById('assetLoaderText');
+      const loaderFill = document.getElementById('assetLoaderFill');
+      const total = phase1.length + phase2.length;
+      let loadedCount = 0;
+      const updateBar = (pctLabel) => {
+        const pct = Math.min(100, Math.round((loadedCount / total) * 100));
+        if (loaderFill) loaderFill.style.width = `${pct}%`;
+        if (loaderTxt) loaderTxt.textContent = pctLabel ? `${pctLabel} ${pct}%` : `LOADING ASSETS ${pct}%`;
+      };
+
+      const loadOne = async ([key, url], rebuildOnLoad) => {
         try {
           window.NO.models[key] = await loadGLB(url, this.renderer);
           console.log('[Naija Ops] Loaded GLB:', key, window.NO.models[key].size);
+          if (rebuildOnLoad && this.level && !this.level.isInterior && !this.level.isHutInterior) {
+            this._rebuildGLBProps();
+          }
         } catch (err) {
           console.warn('[Naija Ops] Skipped GLB:', key, err.message);
+        } finally {
+          loadedCount++;
+          updateBar();
         }
-      }));
+      };
 
-      const failed = manifest.filter(([k]) => !window.NO.models[k]).map(([k]) => k);
+      // Phase 1: stream Lagos street weapons, soldiers & vehicles FIRST, rendering each as it arrives!
+      await Promise.all(phase1.map(entry => loadOne(entry, true)));
+      this._rebuildGLBProps();
+
+      // Phase 2: preload Acts V–VI (big hut/tree/jet models) in background without delaying Lagos!
+      updateBar('READY · PRELOADING');
+      await Promise.all(phase2.map(entry => loadOne(entry, !!this.level?.isSambisa)));
+      if (loaderEl) loaderEl.classList.add('done');
+
+      const allEntries = phase1.concat(phase2);
+      const failed = allEntries.filter(([k]) => !window.NO.models[k]).map(([k]) => k);
       if (failed.length) {
         const n = document.createElement('div');
         n.style.cssText = 'position:fixed;bottom:8px;left:8px;background:rgba(120,30,10,0.9);color:#fff;font:11px monospace;padding:6px 10px;z-index:60;';
@@ -270,6 +299,7 @@
       const appendGLB = window.NO.appendGLB;
       if (!appendGLB) return;
       const lvl = this.level;
+      if (!lvl._glbCollided) lvl._glbCollided = new Set();
 
       // Place a model: length axis auto-aligned to +Z, centered on x/z, sitting on the ground.
       const placeProp = (model, x, z, ry, targetLen, collide = true, opts = {}) => {
@@ -283,7 +313,9 @@
         Mat4.fromTRS(m, x, 0, z, 0, rot, 0, sc, sc, sc);
         Mat4.translate(m, m, -model.center[0], -model.min[1], -model.center[2]);
         appendGLB(model, m, this.glbProps, Object.assign({ castShadow: true }, opts));
-        if (collide && !lvl._glbApplied) {
+        const key = `${x.toFixed(1)},${z.toFixed(1)},${targetLen.toFixed(1)}`;
+        if (collide && !lvl._glbCollided.has(key)) {
+          lvl._glbCollided.add(key);
           // Use tighter core footprint (0.76) so angled vehicle/heli AABB corners don't block bullets!
           const core = opts.colliderScale ?? 0.76;
           const halfL = (opts.colliderLen || targetLen) * 0.5 * core;
@@ -299,7 +331,8 @@
           const dm = Mat4.create();
           Mat4.fromTRS(dm, x, 0.032, z, 0, ry, 0, wSrc * sc * 1.38, 1, targetLen * 1.24);
           lvl.decals.push({ model: dm, alpha: 0.92 });
-        } else if (!lvl._glbApplied && (model === models.danfo || model === models.hilux)) {
+        } else if (!lvl._glbCollided.has(key) && (model === models.danfo || model === models.hilux)) {
+          lvl._glbCollided.add(key);
           // Ensure heavy radial contact shadows under Danfo buses & Toyota Hilux pickups (once per level build)!
           const dm = Mat4.create();
           Mat4.fromTRS(dm, x, 0.032, z, 0, ry, 0, wSrc * sc * 1.42, 1, targetLen * 1.28);
@@ -2224,11 +2257,11 @@
         this.ui.hitMarker.classList.remove('show');
       }
 
-      // Damage vignette + directional arc + suppression tunnel vision
+      // Damage vignette + directional arc + crisp suppression edge vignette (no muddy full-screen blur!)
       this.ui.damageVignette.style.opacity = MathUtils.clamp(this.damageFlash + (this.player.hp < 35 ? 0.35 : 0), 0, 0.85);
       if (this.ui.suppressionVignette) {
-        this.ui.suppressionVignette.style.opacity = MathUtils.clamp(this.suppression * 0.9, 0, 0.88);
-        this.ui.suppressionVignette.style.backdropFilter = this.suppression > 0.12 ? `blur(${(this.suppression * 2.2).toFixed(2)}px)` : 'blur(0px)';
+        this.ui.suppressionVignette.style.opacity = MathUtils.clamp(this.suppression * 0.72, 0, 0.72);
+        this.ui.suppressionVignette.style.backdropFilter = 'none';
       }
       if (this.damageFlash > 0.08) {
         this.ui.damageArc.style.opacity = Math.min(1, this.damageFlash * 1.4);

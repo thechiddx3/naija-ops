@@ -636,6 +636,41 @@ kbd {
   letter-spacing: 0.1em;
 }
 
+.asset-loader {
+  position: fixed;
+  left: 44px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: rgba(8, 12, 11, 0.78);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--ng-green);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  transition: opacity 0.4s ease;
+  z-index: 20;
+}
+.asset-loader.done {
+  opacity: 0;
+  pointer-events: none;
+}
+.asset-loader-track {
+  width: 110px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.asset-loader-track i {
+  display: block;
+  height: 100%;
+  background: var(--ng-green-bright);
+  transition: width 0.15s linear;
+}
+
 /* =========================================================================
    IN-GAME TACTICAL HUD
    ========================================================================= */
