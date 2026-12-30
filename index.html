@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAIJA OPS — Lagos Mainland Tactical Operations</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="title-active">
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="screen-vignette"></div>
+  <div class="film-grain"></div>
+
+  <!-- ================= HOME / OPERATIONS MENU ================= -->
+  <div id="titleScreen" class="title-screen">
+    <header class="ops-topbar">
+      <div class="ops-brand">
+        <!-- Sharp Nigerian Tactical Shield Crest -->
+        <svg class="jtf-crest" viewBox="0 0 36 40" width="24" height="27" aria-hidden="true">
+          <defs>
+            <linearGradient id="crestMetal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c9ccd0" />
+              <stop offset="50%" stop-color="#7c8288" />
+              <stop offset="100%" stop-color="#484d52" />
+            </linearGradient>
+          </defs>
+          <path d="M18 1.5 L33.5 6.8 V21.2 C33.5 30.2 26.2 35.8 18 38.6 C9.8 35.8 2.5 30.2 2.5 21.2 V6.8 Z"
+            fill="#0d1112" stroke="url(#crestMetal)" stroke-width="2" />
+          <path d="M6.5 9.6 V20.8 C6.5 27.2 11.4 31.6 18 33.9 C24.6 31.6 29.5 27.2 29.5 20.8 V9.6 L18 5.6 Z"
+            fill="#008751" />
+          <rect x="14.2" y="6.8" width="7.6" height="26.2" fill="#e6e4dc" opacity="0.95" />
+          <path d="M18 11 L24 20 L18 17.6 L12 20 Z" fill="#0d1112" />
+          <path d="M18 19.8 L23 27.2 L18 25.1 L13 27.2 Z" fill="#0d1112" />
+        </svg>
+        <div class="ops-brand-stack">
+          <span class="ops-brand-name">JOINT TASK FORCE — LAGOS</span>
+          <span class="ops-brand-sub">MAINLAND DEFENSE COMMAND</span>
+        </div>
+      </div>
+      <div class="ops-topbar-right">
+        <span id="titlePadBadge" class="ops-pad-badge hidden">PAD</span>
+        <span class="ops-coords">06°31'28"N 03°22'45"E</span>
+      </div>
+    </header>
+
+    <main class="ops-main">
+      <div class="ops-dossier">
+        <!-- Bold Distressed Stencil Industrial Logo -->
+        <div class="logo-block" aria-label="NAIJA OPS">
+          <svg class="logo-svg" viewBox="0 0 540 164" role="img" aria-label="NAIJA OPS">
+            <defs>
+              <linearGradient id="naijaMetal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f2f1eb" />
+                <stop offset="46%" stop-color="#cfcec6" />
+                <stop offset="52%" stop-color="#8b8e8b" />
+                <stop offset="100%" stop-color="#b8bab3" />
+              </linearGradient>
+              <linearGradient id="opsGreen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#19b873" />
+                <stop offset="48%" stop-color="#008751" />
+                <stop offset="100%" stop-color="#005e38" />
+              </linearGradient>
+              <!-- Distressed grunge wear mask -->
+              <filter id="grungeWear" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="noise" />
+                <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.9 1.68" in="noise"
+                  result="mask" />
+                <feComposite in="SourceGraphic" in2="mask" operator="in" />
+              </filter>
+              <filter id="logoShadow" x="-10%" y="-10%" width="125%" height="135%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.72" />
+              </filter>
+            </defs>
+
+            <g filter="url(#logoShadow)">
+              <g filter="url(#grungeWear)">
+                <!-- Heavy stencil wordmark: NAIJA -->
+                <text x="0" y="92" fill="url(#naijaMetal)"
+                  font-family="Impact, 'Arial Black', 'DIN Condensed', sans-serif" font-size="108" font-weight="900"
+                  letter-spacing="5">NAIJA</text>
+                <!-- Tactical stencil slit bars slicing through NAIJA for authentic military stencil cut -->
+                <rect x="0" y="47" width="380" height="3.2" fill="#000" opacity="0.55" />
+
+                <!-- Green tactical OPS lockup with heavy industrial bar -->
+                <rect x="4" y="106" width="124" height="44" fill="url(#opsGreen)" />
+                <polygon points="128,106 146,106 130,150 128,150" fill="#008751" />
+                <text x="19" y="142" fill="#f0efe8" font-family="Impact, 'Arial Black', 'DIN Condensed', sans-serif"
+                  font-size="40" font-weight="900" letter-spacing="8">OPS</text>
+
+                <!-- Industrial metadata bar next to OPS -->
+                <rect x="160" y="106" width="4" height="44" fill="#d4a13e" />
+                <text x="176" y="124" fill="#d8d7cf" font-family="'SF Mono', Menlo, monospace" font-size="12"
+                  font-weight="700" letter-spacing="3">LAGOS MAINLAND</text>
+                <text x="176" y="143" fill="#00a865" font-family="'SF Mono', Menlo, monospace" font-size="11"
+                  font-weight="700" letter-spacing="2.2">COUNTER-INSURGENCY</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Classic Punchy Tactical Menu Stack -->
+        <nav class="ops-nav" aria-label="Main Menu">
+          <button id="continueBtn" class="nav-blade primary hidden" type="button">
+            <span class="blade-left">
+              <span class="blade-title">CONTINUE OPERATION</span>
+              <span class="blade-sub" id="saveInfo">ACT III: Alausa · 2,730 PTS</span>
+            </span>
+            <span class="blade-arrow">→</span>
+          </button>
+
+          <!-- <button id="sectorSelectBtn" class="nav-blade" type="button">
+            <span class="blade-left">
+              <span class="blade-title">SELECT ACT</span>
+              <span class="blade-sub">Acts 01–06 · Ojuelegba → Alausa → Sambisa Forest</span>
+            </span>
+            <span class="blade-arrow">›</span>
+          </button> -->
+
+          <button id="deployBtn" class="nav-blade" type="button">
+            <span class="blade-left">
+              <span class="blade-title" id="deployTitle">NEW OPERATION</span>
+              <span class="blade-sub" id="deploySub">Begin at ACT I — Ojuelegba Underbridge</span>
+            </span>
+            <span class="blade-arrow" id="deployArrow">→</span>
+          </button>
+
+          <button id="controlsBtn" class="nav-blade" type="button">
+            <span class="blade-left">
+              <span class="blade-title">CONTROLS &amp; AUDIO</span>
+              <span class="blade-sub" id="controlsAudioSub">Keyboard · DualSense / Xbox · Audio ON</span>
+            </span>
+            <span class="blade-arrow">›</span>
+          </button>
+        </nav>
+      </div>
+    </main>
+
+    <!-- <footer class="ops-footer">
+      <div class="ops-footer-tag">OPERATION: DEFEND ALAUSA</div>
+      <div class="ops-version">JTF-LAGOS // WEBGL2 HDR</div>
+    </footer> -->
+  </div>
+
+  <!-- ================= SELECT SECTOR MODAL ================= -->
+  <div id="sectorModal" class="modal-backdrop hidden">
+    <div class="dossier-modal wide">
+      <div class="dm-kicker">DEPLOYMENT ORDERS // LAGOS MAINLAND</div>
+      <h2 class="dm-title">SELECT ACT</h2>
+      <div class="sector-list">
+        <button class="sector-row" data-sector="0" type="button">
+          <div class="sr-num">I</div>
+          <div class="sr-info">
+            <div class="sr-name">OJUELEGBA UNDERBRIDGE</div>
+            <div class="sr-desc">Funsho Williams Ave (Western Ave) CQB ambush · Clear 8 insurgents</div>
+          </div>
+          <div class="sr-stat" id="secStat0">READY</div>
+        </button>
+        <button class="sector-row" data-sector="1" type="button">
+          <div class="sr-num">II</div>
+          <div class="sr-info">
+            <div class="sr-name">IKORODU RD EXPRESS</div>
+            <div class="sr-desc">Armored roadblock · 13 hostiles, 2 caches &amp; civilian rescue</div>
+          </div>
+          <div class="sr-stat" id="secStat1">READY</div>
+        </button>
+        <button class="sector-row" data-sector="2" type="button">
+          <div class="sr-num">III</div>
+          <div class="sr-info">
+            <div class="sr-name">ALAUSA SECRETARIAT</div>
+            <div class="sr-desc">Obafemi Awolowo Way / Govt House · 13 hostiles, Commander &amp; rescue</div>
+          </div>
+          <div class="sr-stat" id="secStat2">READY</div>
+        </button>
+        <button class="sector-row" data-sector="4" type="button">
+          <div class="sr-num">IV</div>
+          <div class="sr-info">
+            <div class="sr-name">GOVT HOUSE INTERIOR</div>
+            <div class="sr-desc">Breach the State House · 16 hostiles &amp; find the Governor</div>
+          </div>
+          <div class="sr-stat" id="secStat3">READY</div>
+        </button>
+        <button class="sector-row" data-sector="5" type="button">
+          <div class="sr-num">V</div>
+          <div class="sr-info">
+            <div class="sr-name">FLIGHT TO SAMBISA FOREST</div>
+            <div class="sr-desc">Interceptor pursuit · Dodge hostile Firejet cannon fire</div>
+          </div>
+          <div class="sr-stat" id="secStat4">READY</div>
+        </button>
+        <button class="sector-row" data-sector="6" type="button">
+          <div class="sr-num">VI</div>
+          <div class="sr-info">
+            <div class="sr-name">SAMBISA FOREST RESCUE</div>
+            <div class="sr-desc">Clear 14 insurgents outside &amp; inside hut · Free the Governor</div>
+          </div>
+          <div class="sr-stat" id="secStat5">READY</div>
+        </button>
+      </div>
+      <div class="dm-actions">
+        <button id="closeSectorBtn" class="nav-blade" type="button">
+          <span class="blade-left"><span class="blade-title">BACK</span></span>
+          <span class="blade-arrow">ESC</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONTROLS & AUDIO MODAL ================= -->
+  <div id="controlsModal" class="modal-backdrop hidden">
+    <div class="dossier-modal wide">
+      <h2 class="dm-title">CONTROLS &amp; AUDIO</h2>
+
+      <div class="ctrl-columns">
+        <div class="ctrl-col">
+          <div class="ctrl-head">KEYBOARD &amp; MOUSE</div>
+          <div class="ctrl-row"><kbd>WASD</kbd><span>Move</span></div>
+          <div class="ctrl-row"><kbd>MOUSE</kbd><span>Aim / Look</span></div>
+          <div class="ctrl-row"><kbd>LMB</kbd><span>Fire Weapon</span></div>
+          <div class="ctrl-row"><kbd>RMB</kbd><span>Aim Down Sights (ADS)</span></div>
+          <div class="ctrl-row"><kbd>1 / 2</kbd><span>SMG-45 / M4A1 Carbine</span></div>
+          <div class="ctrl-row"><kbd>R</kbd><span>Reload</span></div>
+          <div class="ctrl-row"><kbd>G</kbd><span>Throw Frag Grenade</span></div>
+          <div class="ctrl-row"><kbd>E</kbd><span>Sabotage Ammo Cache</span></div>
+          <div class="ctrl-row"><kbd>C / SHIFT</kbd><span>Crouch / Sprint</span></div>
+          <div class="ctrl-row"><kbd>ESC / M</kbd><span>Pause / Mute Audio</span></div>
+        </div>
+        <div class="ctrl-col">
+          <div class="ctrl-head">PS5 DUALSENSE / XBOX PAD</div>
+          <div class="ctrl-row"><kbd>L STICK</kbd><span>Move</span></div>
+          <div class="ctrl-row"><kbd>R STICK</kbd><span>Look / Aim</span></div>
+          <div class="ctrl-row"><kbd>R2 / RT</kbd><span>Fire Weapon</span></div>
+          <div class="ctrl-row"><kbd>L2 / LT</kbd><span>Aim Down Sights (ADS)</span></div>
+          <div class="ctrl-row"><kbd>△ / Y</kbd><span>Switch Weapon</span></div>
+          <div class="ctrl-row"><kbd>□ / X</kbd><span>Reload</span></div>
+          <div class="ctrl-row"><kbd>R1 / RB</kbd><span>Throw Frag Grenade</span></div>
+          <div class="ctrl-row"><kbd>✕ / A</kbd><span>Sabotage / Confirm</span></div>
+          <div class="ctrl-row"><kbd>○ / B</kbd><span>Crouch Toggle</span></div>
+          <div class="ctrl-row"><kbd>L1 / L3</kbd><span>Sprint</span></div>
+        </div>
+      </div>
+
+      <div class="dm-actions audio-row">
+        <button id="titleAudioBtn" class="nav-blade" type="button">
+          <span class="blade-left">
+            <span class="blade-title" id="modalAudioTitle">AUDIO: ENABLED</span>
+            <span class="blade-sub">Gunfire, radio comms, and ambient Lagos audio</span>
+          </span>
+          <span class="blade-arrow">[M]</span>
+        </button>
+        <button id="closeControlsBtn" class="nav-blade primary" type="button">
+          <span class="blade-left"><span class="blade-title">DONE</span></span>
+          <span class="blade-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ACT I STORY INTRO CRAWL ================= -->
+  <div id="storyIntroOverlay" class="story-overlay hidden">
+    <div class="story-scanlines"></div>
+    <div class="story-panel">
+      <h1 class="story-title">OPERATION: DEFEND ALAUSA</h1>
+      <div class="story-route">
+        <span>NORTHEAST</span><i>→</i><span>IBADAN</span><i>→</i><strong class="route-hot">LAGOS STATE GOVT
+          HOUSE</strong>
+      </div>
+      <div id="storyBody" class="story-body" aria-live="polite"></div>
+      <div class="story-actions">
+        <button id="storyContinueBtn" class="nav-blade primary" type="button">
+          <span class="blade-left"><span class="blade-title" id="storyBtnLabel">CONTINUE</span></span>
+          <span class="blade-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TACTICAL BRIEFING / INSERTION OVERLAY ================= -->
+  <div id="briefingOverlay" class="briefing-overlay hidden">
+    <div class="briefing-card">
+      <div class="br-kicker" id="brKicker">COMMS // INSERTION BRIEFING</div>
+      <h2 class="br-title" id="brTitle">ACT I — OJUELEGBA UNDERBRIDGE</h2>
+      <p class="br-text" id="brText">
+        Hostile insurgent columns are pushing from Ojuelegba Underbridge onto Funsho Williams Avenue (Western Ave), up
+        Ikorodu Road Express toward Obafemi Awolowo Way and the Alausa Secretariat. Advance north, neutralize hostile
+        squads and caches, rescue trapped civilians, and secure the Government House gate.
+      </p>
+      <div class="br-actions">
+        <button id="briefingOkBtn" class="nav-blade primary" type="button">
+          <span class="blade-left"><span class="blade-title">OK</span></span>
+          <span class="blade-arrow">DEPLOY →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= IN-GAME TACTICAL HUD ================= -->
+  <div id="hud" class="hidden">
+    <div class="hud-directive">
+      <div id="sectorLabel" class="dir-sector">ACT I · OJUELEGBA UNDERBRIDGE</div>
+      <div id="objText" class="dir-obj">Neutralize insurgent vanguard</div>
+    </div>
+
+    <div class="hud-telemetry">
+      <div class="tel-cell"><span>HOSTILES</span><b id="killsVal">00</b></div>
+      <div class="tel-sep"></div>
+      <div class="tel-cell"><span>SCORE</span><b id="scoreVal">0000</b></div>
+      <div class="tel-sep"></div>
+      <div class="tel-cell"><span id="muteIndicator">AUDIO ON [M]</span></div>
+      <div id="hudPadSep" class="tel-sep hidden"></div>
+      <div id="hudPadBadge" class="tel-cell hidden"><b class="pad-on">DUALSENSE</b></div>
+    </div>
+
+    <div id="killFeed" class="kill-feed"></div>
+    <div id="radioBanner" class="radio-banner"></div>
+    <div id="interactPrompt" class="interact-prompt hidden"></div>
+
+    <div id="objectiveMarker" class="objective-marker">
+      <div class="wp-diamond"><i></i></div>
+      <div class="obj-dist">24M</div>
+    </div>
+
+    <div id="enemyMarkers"></div>
+    <div id="civilianMarkers"></div>
+    <div id="grenadeMarkers"></div>
+
+    <div id="crosshair" class="crosshair">
+      <i class="ch-t"></i><i class="ch-b"></i><i class="ch-l"></i><i class="ch-r"></i>
+      <span class="ch-dot"></span>
+    </div>
+    <div id="hitMarker" class="hit-marker">
+      <i class="hm-1"></i><i class="hm-2"></i><i class="hm-3"></i><i class="hm-4"></i>
+    </div>
+
+    <div id="suppressionVignette" class="suppression-vignette"></div>
+    <div id="pickupFlash" class="pickup-flash"></div>
+    <div id="damageVignette" class="damage-vignette"></div>
+    <div id="damageArc" class="damage-arc"></div>
+
+    <div class="hud-vitals" id="healthBox">
+      <div class="vitals-header">
+        <span class="v-stance" id="stanceLabel">STAND</span>
+      </div>
+
+      <div class="v-row armor-row">
+        <span class="v-lbl">ARMOR</span>
+        <div class="plate-track" id="armorPlates">
+          <div class="plate"><i style="width:100%"></i></div>
+          <div class="plate"><i style="width:100%"></i></div>
+          <div class="plate"><i style="width:100%"></i></div>
+          <div class="plate"><i style="width:100%"></i></div>
+        </div>
+        <span class="v-val armor-num" id="armorVal">100</span>
+        <div id="armorFill" class="hidden"></div>
+      </div>
+
+      <div class="v-row hp-row-clean">
+        <span class="v-lbl">HEALTH</span>
+        <div class="hp-track">
+          <div id="hpFill" class="hp-bar-clean" style="width:100%"></div>
+        </div>
+        <span class="v-val hp-num-clean" id="hpVal">100</span>
+      </div>
+    </div>
+
+    <div class="hud-munitions">
+      <div class="weapon-tabs">
+        <div class="w-slot active"><span>1</span>SMG-45</div>
+        <div class="w-slot"><span>2</span>M4A1</div>
+      </div>
+
+      <div class="mun-box">
+        <div class="mun-ammo">
+          <span id="ammoMag" class="mun-mag">25</span>
+          <span class="mun-div">/</span>
+          <span id="ammoRes" class="mun-res">050</span>
+        </div>
+
+        <div class="mun-vsep"></div>
+
+        <div class="mun-frag" title="Throw Frag Grenade [G]">
+          <div class="frag-top"><span>FRAG</span><kbd>G</kbd></div>
+          <div class="frag-row">
+            <div id="fragPips" class="frag-pips"><i></i><i></i><i></i></div>
+            <b id="grenadeCount" class="frag-num">3</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="mun-footer">
+        <span id="weaponName" class="mun-wname">SMG-45 TACTICAL</span>
+        <span id="weaponMode" class="mun-wmode">AUTO · .45 ACP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ACT V FLIGHT HUD ================= -->
+  <div id="flightHud" class="flight-hud hidden">
+    <div class="hud-directive">
+      <div class="dir-sector">ACT V · AIRSPACE TO SAMBISA FOREST</div>
+      <div class="dir-obj">Dodge Firejet bullets &amp; reach Sambisa Forest</div>
+    </div>
+
+    <div class="flight-route-bar">
+      <div class="fr-labels">
+        <span>LAGOS</span>
+        <strong id="flightPct">00%</strong>
+        <span>SAMBISA</span>
+      </div>
+      <div class="fr-track"><i id="flightFill" style="width:0%"></i></div>
+    </div>
+
+    <div class="hud-telemetry">
+      <div class="tel-cell"><span>FIREJETS</span><b id="flightKills">00</b></div>
+      <div class="tel-sep"></div>
+      <div class="tel-cell"><span>SCORE</span><b id="flightScore">0000</b></div>
+    </div>
+
+    <div class="flight-vitals">
+      <div class="vitals-header">
+        <span class="v-tag">NAF INTERCEPTOR // CAPT. BASSEY</span>
+        <span class="v-stance" id="flightRollState">ROLL READY</span>
+      </div>
+      <div class="v-row hp-row-clean">
+        <span class="v-lbl">HULL</span>
+        <div class="hp-track">
+          <div id="flightHullFill" class="hp-bar-clean" style="width:100%"></div>
+        </div>
+        <span class="v-val hp-num-clean" id="flightHullVal">100</span>
+      </div>
+      <div class="flight-hint">
+        <kbd>WASD / LS</kbd> Steer &nbsp;·&nbsp; <kbd>SHIFT / L1</kbd> Barrel Roll &nbsp;·&nbsp; <kbd>SPACE / R2</kbd>
+        Autocannon
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PAUSE OVERLAY ================= -->
+  <div id="pauseScreen" class="modal-backdrop hidden">
+    <div class="dossier-modal">
+      <div class="dm-kicker">OPERATION SUSPENDED</div>
+      <h2 class="dm-title">TACTICAL PAUSE</h2>
+      <p class="dm-sub">Ojuelegba Underbridge → Ikorodu Rd Express → Alausa Secretariat</p>
+      <div class="dm-actions">
+        <button id="resumeBtn" class="nav-blade primary" type="button">
+          <span class="blade-left"><span class="blade-title">RESUME OPERATION</span></span>
+          <span class="blade-arrow">ESC →</span>
+        </button>
+        <button id="restartBtn" class="nav-blade" type="button">
+          <span class="blade-left">
+            <span class="blade-title">RESTART FROM ACT I</span>
+            <span class="blade-sub">Clears saved checkpoint</span>
+          </span>
+          <span class="blade-arrow">RESET →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AFTER-ACTION REPORT ================= -->
+  <div id="endScreen" class="modal-backdrop hidden">
+    <div class="dossier-modal wide">
+      <div id="endTitle" class="dm-title victory">ACT CLEARED</div>
+      <p id="endSubtitle" class="dm-sub">Lagos Mainland corridor cleared.</p>
+      <div id="endStats" class="aar-grid"></div>
+      <div class="dm-actions">
+        <button id="replayBtn" class="nav-blade primary" type="button">
+          <span class="blade-left"><span class="blade-title" id="replayLabel">DEPLOY AGAIN</span></span>
+          <span class="blade-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/math.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/gamepad.js"></script>
+  <script src="js/glb.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/flight.js"></script>
+  <script src="js/weapon.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/game.js"></script>
+</body>
+
+</html>
