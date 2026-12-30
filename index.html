@@ -5,6 +5,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NAIJA OPS — Lagos Mainland Tactical Operations</title>
+  <meta name="description"
+    content="Zero-dependency 3D WebGL2 FPS set across Lagos Mainland, Alausa Secretariat, and Sambisa Forest. Play free in your browser with PS5 DualSense, Xbox controller, or Mouse + WASD." />
+  <meta name="theme-color" content="#008751" />
+
+  <!-- Open Graph (WhatsApp, Discord, LinkedIn, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NAIJA OPS" />
+  <meta property="og:url" content="https://naija-ops-nu.vercel.app" />
+  <meta property="og:title" content="NAIJA OPS — 3D Browser FPS Set in Lagos" />
+  <meta property="og:description"
+    content="Fight from Ojuelegba Underbridge to Alausa Secretariat, fly an interceptor through Firejet fire, and rescue the Governor in Sambisa Forest. Zero downloads — supports PS5 DualSense." />
+  <meta property="og:image" content="https://naija-ops-nu.vercel.app/assets/og-preview.png" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NAIJA OPS — 3D Browser FPS Set in Lagos" />
+  <meta name="twitter:description"
+    content="Pure HTML, CSS &amp; WebGL2 FPS from Ojuelegba Underbridge to Sambisa Forest. Play free in Chrome/Safari with PS5 DualSense, Xbox pad, or Mouse + WASD." />
+  <meta name="twitter:image" content="https://naija-ops-nu.vercel.app/assets/og-preview.png" />
+
   <link rel="stylesheet" href="css/style.css" />
 </head>
 
@@ -466,6 +486,13 @@
       <p id="endSubtitle" class="dm-sub">Lagos Mainland corridor cleared.</p>
       <div id="endStats" class="aar-grid"></div>
       <div class="dm-actions">
+        <button id="shareScoreBtn" class="nav-blade" type="button">
+          <span class="blade-left">
+            <span class="blade-title" id="shareScoreTitle">SHARE SCORE</span>
+            <span class="blade-sub" id="shareScoreSub">Copy result snippet for X / WhatsApp</span>
+          </span>
+          <span class="blade-arrow" id="shareScoreArrow">⧉</span>
+        </button>
         <button id="replayBtn" class="nav-blade primary" type="button">
           <span class="blade-left"><span class="blade-title" id="replayLabel">DEPLOY AGAIN</span></span>
           <span class="blade-arrow">→</span>

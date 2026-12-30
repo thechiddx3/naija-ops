@@ -87,6 +87,10 @@
         resumeBtn: document.getElementById('resumeBtn'),
         restartBtn: document.getElementById('restartBtn'),
         replayBtn: document.getElementById('replayBtn'),
+        shareScoreBtn: document.getElementById('shareScoreBtn'),
+        shareScoreTitle: document.getElementById('shareScoreTitle'),
+        shareScoreSub: document.getElementById('shareScoreSub'),
+        shareScoreArrow: document.getElementById('shareScoreArrow'),
         hpFill: document.getElementById('hpFill'),
         hpVal: document.getElementById('hpVal'),
         armorFill: document.getElementById('armorFill'),
@@ -532,6 +536,9 @@
       this.ui.resumeBtn.addEventListener('click', () => this.resume());
       this.ui.restartBtn.addEventListener('click', () => { this.clearSave(); this._deployWithBriefing(null); });
       this.ui.replayBtn.addEventListener('click', () => this._deployWithBriefing(this.loadSave()));
+      if (this.ui.shareScoreBtn) {
+        this.ui.shareScoreBtn.addEventListener('click', () => this._shareScore());
+      }
       this._refreshMenu();
 
       window.addEventListener('keydown', (e) => {
@@ -764,7 +771,7 @@
       if (this.ui.briefingOverlay) this.ui.briefingOverlay.classList.add('hidden');
 
       const lines = customConfig ? customConfig.lines : [
-        { cls: 'story-lead', text: 'Boko Haram insurgents have overrun the Northeast, breached the North Central corridor through Ilorin, and swept through Ibadan' },
+        { cls: 'story-lead', text: 'In July 2047, Boko Haram insurgents have overrun the Northeast, breached the North Central corridor through Ilorin, and swept through Ibadan' },
         { cls: '', text: 'Their armed columns are now pushing across Lagos Mainland toward the Lagos State Government House at Alausa.' },
         { cls: 'story-lead', text: 'With the rest of the battalion cut off, Captain Bassey is the last soldier left to dismantle their forces, rescue trapped civilians, and restore peace.' }
       ];
@@ -1152,6 +1159,14 @@
       const elapsed = Math.floor(this.time - this.startTime);
       const mins = Math.floor(elapsed / 60);
       const secs = String(elapsed % 60).padStart(2, '0');
+      const romanActs = ['I', 'II', 'III', 'III', 'IV', 'V', 'VI', 'VI'];
+      const actReached = this.act >= 4 ? (romanActs[this.act] || 'VI') : (romanActs[Math.min(3, this.sector)] || 'I');
+      this._lastShareText = victory
+        ? `I cleared all 6 Acts of NAIJA OPS (Ojuelegba → Alausa → Sambisa Forest) — ${this.score.toLocaleString()} PTS, ${this.kills} Hostiles, ${this.headshots} Headshots (${acc}% acc) in ${mins}:${secs}. Play free in your browser (supports PS5 DualSense): https://naija-ops-nu.vercel.app`
+        : `I fought to ACT ${actReached} in NAIJA OPS — ${this.score.toLocaleString()} PTS, ${this.kills} Hostiles, ${this.headshots} Headshots (${acc}% acc) before going down. Think you can rescue the Governor? https://naija-ops-nu.vercel.app`;
+      if (this.ui.shareScoreTitle) this.ui.shareScoreTitle.textContent = 'SHARE SCORE';
+      if (this.ui.shareScoreSub) this.ui.shareScoreSub.textContent = 'Copy result snippet for X / WhatsApp';
+      if (this.ui.shareScoreArrow) this.ui.shareScoreArrow.textContent = '⧉';
       this.ui.endStats.innerHTML = `
         <div><span>SCORE</span><strong>${this.score}</strong></div>
         <div><span>HOSTILES</span><strong>${this.kills}</strong></div>
@@ -1160,6 +1175,37 @@
         <div><span>TIME</span><strong>${mins}:${secs}</strong></div>
       `;
       this.audio.playRadioBeep(victory);
+    }
+
+    _shareScore() {
+      const text = this._lastShareText || 'Play NAIJA OPS free in your browser: https://naija-ops-nu.vercel.app';
+      const showCopied = () => {
+        if (this.ui.shareScoreTitle) this.ui.shareScoreTitle.textContent = 'COPIED TO CLIPBOARD';
+        if (this.ui.shareScoreSub) this.ui.shareScoreSub.textContent = 'Ready to paste on X, WhatsApp, or Discord';
+        if (this.ui.shareScoreArrow) this.ui.shareScoreArrow.textContent = '✓';
+        this.audio.playRadioBeep(true);
+        setTimeout(() => {
+          if (this.ui.shareScoreTitle) this.ui.shareScoreTitle.textContent = 'SHARE SCORE';
+          if (this.ui.shareScoreSub) this.ui.shareScoreSub.textContent = 'Copy result snippet for X / WhatsApp';
+          if (this.ui.shareScoreArrow) this.ui.shareScoreArrow.textContent = '⧉';
+        }, 2500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => this._fallbackCopy(text, showCopied));
+      } else {
+        this._fallbackCopy(text, showCopied);
+      }
+    }
+
+    _fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) { }
+      ta.remove();
+      cb();
     }
 
     _showRadio(msg, good = true) {
