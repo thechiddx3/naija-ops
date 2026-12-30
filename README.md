@@ -2,9 +2,9 @@
 
 **Naija Ops** is a zero-dependency 3D WebGL2 first-person shooter built with plain HTML, CSS, and JavaScript. Play as **Captain Bassey** of JTF-Lagos in a six-act counter-insurgency campaign stretching from **Ojuelegba Underbridge** along **Funsho Williams Avenue (Western Ave)** and **Ikorodu Road Express** to **Alausa Secretariat**, into the air, and deep into **Sambisa Forest** to rescue the Lagos State Governor.
 
-> **Live Demo:** https://naija-ops-nu.vercel.app *(deployed on Vercel — all asset paths are relative, so it works on any static host too)*
+> **Live Demo:** https://naija-ops-nu.vercel.app
 
-![Naija Ops Gameplay](assets/screenshpt.png)
+![Naija Ops Gameplay](assets/screenshot.png)
 
 ---
 
