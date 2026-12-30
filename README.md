@@ -4,6 +4,8 @@
 
 > **Live Demo:** https://naija-ops-nu.vercel.app *(deployed on Vercel — all asset paths are relative, so it works on any static host too)*
 
+![Naija Ops Gameplay](assets/screenshpt.png)
+
 ---
 
 ## Story & Campaign
